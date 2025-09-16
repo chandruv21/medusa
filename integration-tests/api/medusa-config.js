@@ -26,7 +26,48 @@ module.exports = {
   admin: {
     disable: true,
   },
-  plugins: [],
+  plugins: [
+    {
+      resolve: "medusa-plugin-auth",
+      /** @type {import('medusa-plugin-auth').AuthOptions} */
+      options: [
+        {
+          type: "google",
+          // strict: "all", // or "none" or "store" or "admin"
+          strict: "none",
+          identifier: "google",
+          clientID: "12345",
+          clientSecret: "xyz",
+          admin: {
+            callbackUrl: `${process.env.BACKEND_URL}/admin/auth/google/cb`,
+            failureRedirect: `${process.env.ADMIN_URL}/login`,
+            // The success redirect can be overriden from the client by adding a query param `?redirectTo=your_url` to the auth url
+            // This query param will have the priority over this configuration
+            successRedirect: `${process.env.ADMIN_URL}/`,
+            // authPath: '/admin/auth/google',
+            // authCallbackPath: '/admin/auth/google/cb',
+            // expiresIn: 24 * 60 * 60 * 1000,
+            // verifyCallback: (container, req, accessToken, refreshToken, profile, strict) => {
+            //    // implement your custom verify callback here if you need it
+            // },
+          },
+          store: {
+            callbackUrl: `${process.env.BACKEND_URL}/store/auth/google/cb`,
+            failureRedirect: `${process.env.STORE_URL}/login`,
+            // The success redirect can be overriden from the client by adding a query param `?redirectTo=your_url` to the auth url
+            // This query param will have the priority over this configuration
+            successRedirect: `${process.env.STORE_URL}/`,
+            // authPath: '/store/auth/google',
+            // authCallbackPath: '/store/auth/google/cb',
+            // expiresIn: 24 * 60 * 60 * 1000,
+            // verifyCallback: (container, req, accessToken, refreshToken, profile, strict) => {
+            //    // implement your custom verify callback here if you need it
+            // },
+          },
+        },
+      ],
+    },
+  ],
   projectConfig: {
     databaseUrl: DB_URL,
     databaseType: "postgres",
